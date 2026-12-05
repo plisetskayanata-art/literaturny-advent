@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17251f">
+<title>Литературный адвент — 24 двери вдохновения</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+:root{--bg:#14231e;--panel:#1d3028;--gold:#d8b979;--cream:#f4ead5;--muted:#c5c1b2;--red:#713c43;--green:#29483b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#2b4538 0%,var(--bg) 58%);color:var(--cream);font-family:Manrope,Arial,sans-serif;min-height:100vh}
+.snow{position:fixed;inset:0;pointer-events:none;opacity:.28;background-image:radial-gradient(2px 2px at 20px 30px,#fff 99%,transparent),radial-gradient(1px 1px at 80px 120px,#fff 99%,transparent),radial-gradient(2px 2px at 150px 70px,#fff 99%,transparent);background-size:190px 180px;z-index:0}
+header{position:relative;text-align:center;padding:70px 20px 48px;z-index:1}.orn{color:var(--gold);letter-spacing:.5em;font-size:20px}.eyebrow{color:var(--gold);letter-spacing:.28em;text-transform:uppercase;font-size:11px;margin:20px 0}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}h1{font-size:clamp(42px,8vw,78px);line-height:.98;margin:12px auto;max-width:850px}h1 em{color:var(--gold);font-weight:500}.lead{max-width:620px;margin:22px auto 10px;color:#d4d1c5;line-height:1.8;font-size:16px}.sub{color:var(--gold);font-size:13px}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+button,.btn{font:inherit;cursor:pointer;border:1px solid #b99a5c;color:var(--cream);background:transparent;border-radius:999px;padding:12px 20px;transition:.2s;text-decoration:none}
+button:hover,.btn:hover{transform:translateY(-2px);background:#d8b97918}button.primary,.btn.primary{background:var(--gold);color:#17251f;border-color:var(--gold);font-weight:700}
+main{position:relative;z-index:1;max-width:1100px;margin:auto;padding:0 20px 70px}
+.progress{background:#1b2d26;border:1px solid #8e784b66;border-radius:14px;padding:20px;display:flex;gap:22px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:26px}
+.progress strong{color:var(--gold)}.bar{height:6px;background:#34443b;border-radius:10px;overflow:hidden;margin-top:10px}.bar span{display:block;height:100%;background:var(--gold);width:0;transition:.3s}
+.filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:24px 0 30px}.filters button.active{background:var(--gold);color:#17251f}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:15px}
+.door{min-height:170px;aspect-ratio:3/4;border-radius:10px;padding:13px;position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:center;background:linear-gradient(145deg,#315342,#1d342a);border:1px solid #c9a96d77;box-shadow:0 12px 24px #0005,inset 0 0 0 4px #d8b97912;overflow:hidden}
+.door:nth-child(3n){background:linear-gradient(145deg,#824b50,#4b292f)}.door:nth-child(3n+2){background:linear-gradient(145deg,#33445a,#202d3b)}
+.door:before{content:"";position:absolute;inset:7px;border:1px solid #d8b97955;border-radius:6px;pointer-events:none}.door:hover{transform:translateY(-4px);box-shadow:0 0 25px #d8b97944}
+.door .tag{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#ead6a7;text-align:center}.door .num{font:600 56px "Cormorant Garamond",serif;color:var(--gold);line-height:1}.door .symbol{font-size:23px}.door.done{opacity:.78}.door.done:after{content:"✓";position:absolute;right:13px;top:11px;background:var(--gold);color:#17251f;width:20px;height:20px;border-radius:50%;font-size:13px;display:grid;place-items:center}
+.about{margin:70px auto 0;max-width:850px;text-align:center}.about h2{font-size:38px}.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}.about-card{background:#1b2d26bb;border:1px solid #8e784b55;border-radius:12px;padding:22px}.about-card b{display:block;font:600 24px "Cormorant Garamond",serif;color:var(--gold);margin:10px}
+footer{text-align:center;border-top:1px solid #8e784b44;padding:36px 20px 48px;color:var(--muted);font-size:13px;position:relative;z-index:1}
+.modal{display:none;position:fixed;inset:0;background:#07110ddd;z-index:5;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modal-box{background:var(--cream);color:#302c25;border-radius:14px;max-width:560px;width:100%;padding:28px;position:relative;box-shadow:0 20px 70px #0009;max-height:90vh;overflow:auto}.close{position:absolute;right:15px;top:12px;color:#302c25;border-color:#aaa;padding:7px 12px}.modal-kicker{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#854c45}.modal h2{font-size:36px;line-height:1.05;margin:8px 35px 12px 0}.modal p{line-height:1.75}.task{background:#eadfca;border-left:3px solid #854c45;padding:16px;border-radius:4px;margin-top:18px}.task b{display:block;color:#854c45;font-size:11px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:7px}.tip{font-size:13px;color:#675d4e}
+@media(max-width:850px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.door{min-height:150px}}
+@media(max-width:560px){header{padding-top:48px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.door{min-height:135px;padding:10px}.door .num{font-size:46px}.door .tag{font-size:8px}.progress{padding:15px}.about-grid{grid-template-columns:1fr}.about h2{font-size:32px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="snow"></div>
+<header>
+ <div class="orn">✦ ❄ ✦</div>
+ <p class="eyebrow">Декабрь · 24 дверцы вдохновения</p>
+ <h1>Литературный <em>адвент</em></h1>
+ <p class="lead">Зимняя библиотека, где за каждой дверцей ждёт маленькое чудо для тех, кто читает и пишет.</p>
+ <p class="sub">Все дверцы доступны сразу — выбирайте любую.</p>
+ <div class="actions"><a class="btn primary" href="#calendar">К календарю</a><button onclick="randomDoor()">✧ Случайная дверца</button></div>
+</header>
+<main id="calendar">
+ <section class="progress">
+  <div style="flex:1;min-width:190px"><div>Открыто <strong id="count">0</strong> из 24 <span id="percent" style="float:right;color:#c5c1b2">0%</span></div><div class="bar"><span id="bar"></span></div></div>
+  <div class="actions" style="margin:0"><button onclick="randomDoor()">Случайная</button><button onclick="resetProgress()">Сбросить прогресс</button></div>
+ </section>
+ <nav class="filters" aria-label="Фильтр заданий">
+  <button class="active" data-filter="all">Все · 24</button><button data-filter="readers">Читателям</button><button data-filter="writers">Писателям</button><button data-filter="together">Вместе</button>
+ </nav>
+ <section class="grid" id="grid" aria-label="Дверцы адвент-календаря"></section>
+ <section class="about">
+  <div class="orn">✧ ───── ✧</div><h2>Как пользоваться календарём</h2>
+  <div class="about-grid">
+   <div class="about-card"><div>🚪</div><b>Открывайте</b><span>Любая дверца доступна сразу. Идите по порядку или выбирайте наугад.</span></div>
+   <div class="about-card"><div>📖</div><b>Вдохновляйтесь</b><span>Внутри — задания для читателей, писателей и всех, кто любит истории.</span></div>
+   <div class="about-card"><div>❄</div><b>Делитесь</b><span>Отправьте ссылку друзьям, книжному клубу или писательской компании.</span></div>
+  </div>
+ </section>
+</main>
+<footer><div class="orn">✦</div><h3 style="font-size:25px;color:#f4ead5;margin:10px">Пусть этой зимой будет больше историй</h3>Литературный адвент · Для всех, кто любит читать и создавать миры</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeModal()">
+ <div class="modal-box"><button class="close" onclick="closeModal()" aria-label="Закрыть">✕</button><div class="modal-kicker" id="modalKicker"></div><h2 id="modalTitle"></h2><p id="modalDesc"></p><div class="task"><b>Ваше задание</b><p id="modalTask" style="margin:0"></p></div><p class="tip" id="modalTip"></p><div style="display:flex;justify-content:flex-end;margin-top:18px"><button class="primary" onclick="closeModal()" style="background:#854c45;color:white;border-color:#854c45">Готово</button></div></div>
+</div>
+<script>
+const days = [
+["readers","📚","Книжное настроение","Начнём с тишины, пледа и правильной книги.","Опишите своё настроение тремя словами и подберите к нему книгу с полки или из списка «когда-нибудь». Прочитайте из неё хотя бы десять страниц при свете лампы или свечи.","Если настроение «хочется чуда» — попробуйте сказку для взрослых."],
+["writers","✒","Письмо из сугроба","Тёплый разогрев для пера: зимний запрос, с которого может начаться история.","Напишите короткую сцену (150–300 слов), которая начинается фразой: «Письмо пролежало в сугробе ровно сто лет». Кто его нашёл и почему именно сегодня?",""],
+["readers","▦","Зимнее книжное бинго","Игра на весь декабрь: собирайте линии из прочитанного.","Нарисуйте поле 3×3 с клетками: «действие зимой», «автор из другой страны», «книга тоньше 200 страниц», «перечитанная любимая», «подарок», «поэзия», «нон-фикшн», «обложка синего цвета», «рекомендация друга». Отметьте всё, что уже подходит, и запланируйте одну линию до конца месяца.",""],
+["together","☕","Чай с цитатой","Маленький ритуал, которым приятно поделиться.","Заварите любимый чай, выпишите от руки одну цитату, которая вас греет, и отправьте её фото или текст близкому человеку с пожеланием доброго вечера.",""],
+["writers","🎭","Анкета героя","Персонаж оживает, когда мы знаем о нём то, чего не попадёт в текст.","Возьмите своего героя (или придумайте нового) и ответьте за него: что лежит у него в карманах зимнего пальто? Какой подарок он втайне хочет получить? Чего боится в самую длинную ночь года?",""],
+["readers","❔","Вопросы персонажу","Представьте, что любимый книжный герой зашёл к вам на огонёк.","Выберите персонажа и составьте пять вопросов, которые вы задали бы ему за ужином. Попробуйте ответить на два из них его голосом — так, как он сказал бы сам.",""],
+["writers","🗺","Город под снегом","Упражнение по построению мира: одна деталь меняет всё.","Придумайте город, где снег никогда не тает. Опишите три вещи: как здесь отмечают праздники, чем платят на рынке и какую легенду рассказывают детям перед сном.",""],
+["readers","🖋","Мини-рецензия","Рецензия не обязана быть длинной — главное, чтобы честной.","Напишите отзыв о последней прочитанной книге ровно в пять предложений: о чём она, что удалось, что не понравилось, кому вы её посоветуете и с каким напитком её лучше читать.",""],
+["writers","💬","Диалог без «да» и «нет»","Вызов для тех, кто любит живую речь.","Напишите диалог двух персонажей, застрявших в заснеженном поезде. Условие: ни один из них не может произнести слова «да» и «нет». Пусть из разговора станет понятно, что они что-то скрывают друг от друга.",""],
+["together","🎁","Книга в подарок","Лучший подарок — история, выбранная с любовью.","Подумайте, какую книгу вы подарили бы трём разным людям из своего окружения, и запишите, почему. Если хочется — подарите одну из них по-настоящему или оставьте книгу в буккроссинге.",""],
+["readers","🧭","Открытие жанра","Зима — время для смелых литературных путешествий.","Выберите жанр, который вы почти не читаете (магический реализм, хоррор, эпистолярный роман, философская проза…). Найдите одно произведение и прочитайте хотя бы первую главу или рассказ.",""],
+["writers","🌀","Неожиданный поворот","Хороший сюжетный твист меняет смысл всего, что было раньше.","Возьмите сюжет «герой возвращается домой на праздник» и придумайте три варианта поворота в последней главе. Выберите самый дерзкий и напишите финальный абзац.",""],
+["readers","❝","Любимая цитата","Есть строчки, которые остаются с нами на годы.","Найдите цитату, которая когда-то изменила ваш взгляд на мир. Перепишите её красиво на открытку или закладку и добавьте на обороте пару строк: когда и почему она вам встретилась.",""],
+["writers","🕯","Пять чувств зимы","Сенсорное описание — путь к тексту, в который хочется войти.","Опишите зимний вечер в одной комнате через все пять чувств: что слышно, чем пахнет, что ощущают пальцы, какой вкус во рту и что видно в полумраке. Не используйте слова «холодно» и «уютно».",""],
+["together","⭐","Читательский вечер","Почитать вслух — старая и очень тёплая традиция.","Прочитайте вслух кому-нибудь (близкому, другу по видеосвязи, коту) рассказ или главу. Если никого рядом нет — запишите голосовое сообщение со своим любимым фрагментом.",""],
+["readers","📚","Ревизия книжной полки","Наши полки рассказывают о нас больше, чем кажется.","Выберите одну полку и найдите на ней: самую старую книгу, книгу с историей, книгу, которую не дочитали, и ту, что хочется перечитать. Одну отложите на каникулы.",""],
+["writers","🚪","Комната за дверью","В каждом доме есть дверь, которую никто не открывает.","Напишите сцену, в которой герой впервые открывает запертую много лет дверь в собственном доме. Пусть то, что за ней, связано с его детством, но окажется совсем не тем, чего он ожидал.",""],
+["readers","🌙","Ночная глава","Иногда одна глава перед сном превращается в целое приключение.","Выберите книгу с атмосферой тайны и прочитайте одну главу вечером. Запишите одну деталь, которая создала настроение: звук, запах, фраза или образ.",""],
+["writers","🧩","Секрет второстепенного героя","У каждого персонажа есть жизнь за пределами главной сюжетной линии.","Выберите второстепенного героя и придумайте его личную цель, о которой главный персонаж не знает. Напишите короткую сцену из его обычного дня.",""],
+["together","💌","Письмо автору","За каждой книгой стоит человек, который однажды решился рассказать историю.","Напишите короткое письмо автору книги, которая вам запомнилась. Расскажите, какой момент остался с вами и почему. Можно не отправлять — иногда достаточно написать.",""],
+["readers","🏆","Книжный итог года","Вспомним истории, которые сделали этот год особенным.","Выберите три книги года: самую неожиданную, самую уютную и ту, о которой хочется говорить. Для каждой напишите по одной причине, почему она попала в ваш список.",""],
+["writers","⚡","История за 100 слов","Маленькая форма — большая тренировка точности.","Напишите законченную историю ровно в 100 слов. Обязательные элементы: потерянная вещь, зимний вечер и фраза «Я ведь предупреждал».",""],
+["together","🤝","Обмен рекомендациями","Новая любимая книга иногда начинается с чужого совета.","Попросите друга посоветовать книгу, которую он любит, и сами предложите ему свою. Договоритесь прочитать хотя бы по одной главе и потом обсудить впечатления.",""],
+["writers","✨","Последняя страница","Закончим адвент маленьким обещанием себе и своим историям.","Напишите финальный абзац вымышленной книги, которую вам хотелось бы однажды прочитать. Не думайте о начале и сюжете — только о последнем ощущении, с которым читатель закроет обложку.",""]
+];
+const labels={readers:"Читателям",writers:"Писателям",together:"Вместе"};
+let filter="all",opened=new Set(JSON.parse(localStorage.getItem("lit-advent-opened")||"[]"));
+function save(){localStorage.setItem("lit-advent-opened",JSON.stringify([...opened]));updateProgress()}
+function updateProgress(){let n=opened.size;document.getElementById("count").textContent=n;document.getElementById("percent").textContent=Math.round(n/24*100)+"%";document.getElementById("bar").style.width=(n/24*100)+"%"}
+function render(){let grid=document.getElementById("grid");grid.innerHTML="";days.forEach((d,i)=>{if(filter!=="all"&&d[0]!==filter)return;let b=document.createElement("button");b.className="door"+(opened.has(i+1)?" done":"");b.innerHTML=`<span class="tag">${labels[d[0]]}</span><span class="num">${i+1}</span><span class="symbol">${d[1]}</span>`;b.setAttribute("aria-label",`День ${i+1}: ${d[2]}`);b.onclick=()=>openDay(i);grid.appendChild(b)})}
+function openDay(i){let d=days[i];opened.add(i+1);save();document.getElementById("modalKicker").textContent=labels[d[0]]+" · день "+(i+1);document.getElementById("modalTitle").textContent=d[2];document.getElementById("modalDesc").textContent=d[3];document.getElementById("modalTask").textContent=d[4];document.getElementById("modalTip").textContent=d[5]||"";document.getElementById("modal").classList.add("show");render()}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+function randomDoor(){let pool=days.map((d,i)=>i).filter(i=>filter==="all"||days[i][0]===filter);let unopened=pool.filter(i=>!opened.has(i+1));let choices=unopened.length?unopened:pool;openDay(choices[Math.floor(Math.random()*choices.length)])}
+function resetProgress(){if(confirm("Сбросить весь прогресс? Открытые дверцы снова будут отмечены как закрытые.")){opened.clear();save();render()}}
+document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll(".filters button").forEach(x=>x.classList.toggle("active",x===b));render()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+render();updateProgress();
+</script>
+</body></html>
